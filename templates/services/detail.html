@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}{{ service.meta_title|default:service.title }} | IT-RUN Studio{% endblock %}
+
+{% block body_overlays %}
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+{% if service.meta_description %}<meta name="description" content="{{ service.meta_description }}">{% endif %}
+<style>
+    .service-hero { padding: 180px 0 100px; text-align: center; border-bottom: 1px solid var(--border-dim); background: radial-gradient(circle at 50% 100%, rgba(255,255,255,0.03) 0%, transparent 60%); }
+    .process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; }
+    .process-item { display: flex; gap: 20px; align-items: flex-start; }
+    .process-icon { width: 60px; height: 60px; min-width: 60px; border-radius: 50%; background: var(--bg-glass); border: 1px solid var(--border-dim); display: flex; align-items: center; justify-content: center; font-size: 28px; color: var(--accent-light); transition: var(--transition-smooth); }
+    .process-item:hover .process-icon { background: var(--accent-light); color: var(--bg-main); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+    @media(max-width: 768px) { .process-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="service-hero">
+    <div class="container fade-up">
+        <div style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">Услуги Студии</div>
+        <h1 class="bebas shimmer-text" style="font-size: clamp(50px, 8vw, 100px); line-height: 1; margin-bottom: 30px;">{{ service.title }}</h1>
+        <p class="subtitle" style="max-width: 700px; margin: 0 auto;">
+            {{ service.hero_text|default:service.short_desc }}
+        </p>
+    </div>
+</section>
+
+{% if service.full_desc %}
+<section style="padding: 80px 0 0;">
+    <div class="container fade-up" style="max-width: 800px; margin: 0 auto;">
+        <p style="font-size: 18px; line-height: 1.8; color: var(--text-secondary);">{{ service.full_desc }}</p>
+    </div>
+</section>
+{% endif %}
+
+{% if steps %}
+<section style="padding: 100px 0;">
+    <div class="container">
+        <div class="fade-up" style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 80px;">
+            <h2 class="bebas" style="font-size: 48px; margin-bottom: 20px;">Наш процесс</h2>
+            <p style="color: var(--text-secondary);">Мы проектируем продукт с нуля до финального деплоя, гарантируя полную вовлеченность в бизнес-показатели.</p>
+        </div>
+        <div class="process-grid fade-up">
+            {% for step in steps %}
+            <div class="process-item metal-card">
+                <div class="process-icon">
+                    {% if step.icon %}<i class="ph {{ step.icon }}"></i>{% else %}<i class="ph ph-check-circle"></i>{% endif %}
+                </div>
+                <div>
+                    <h4 class="bebas" style="font-size: 24px; margin-bottom: 10px; letter-spacing: 1px;">{{ step.step_number }}. {{ step.title }}</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px;">{{ step.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section id="contact" style="border-top: 1px solid var(--border-dim); padding-bottom: 140px;">
+    <div class="container fade-up">
+        <div class="metal-card" style="padding: 80px; max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 class="bebas" style="font-size: 48px; margin-bottom: 20px;">Остались вопросы?</h2>
+            <p class="subtitle" style="margin-bottom: 50px;">Оставьте заявку, и наш арт-директор свяжется с вами.</p>
+            <a href="/#contact" class="btn btn-primary" style="padding: 16px 40px;">Оставить заявку</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

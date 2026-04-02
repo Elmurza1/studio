@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}{{ case.meta_title|default:case.title }} | IT-RUN Studio{% endblock %}
+
+{% block body_overlays %}
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+{% if case.meta_description %}<meta name="description" content="{{ case.meta_description }}">{% endif %}
+<style>
+    .case-cover { position: relative; width: 100%; height: 80vh; min-height: 600px; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 80px; }
+    .case-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(50%) brightness(0.7); }
+    .case-cover::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,1) 0%, transparent 60%); z-index: -1; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 60px 0; padding: 40px 0; border-top: 1px solid var(--border-dim); border-bottom: 1px solid var(--border-dim); }
+    .meta-item h5 { color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+    .meta-item p { font-size: 18px; font-weight: 500; color: var(--accent-light); }
+    .content-block { margin-bottom: 80px; }
+    .content-block h2 { font-size: 32px; margin-bottom: 30px; }
+    .content-block p { font-size: 18px; line-height: 1.8; color: var(--text-secondary); margin-bottom: 20px; }
+    .full-img { width: 100vw; position: relative; left: 50%; right: 50%; margin-left: -50vw; margin-right: -50vw; margin-bottom: 80px; height: auto; display: block; filter: grayscale(20%); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 20px; margin: 60px 0; }
+    .gallery-grid img { width: 100%; height: 300px; object-fit: cover; border-radius: 4px; filter: grayscale(20%); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="case-cover">
+    {% if case.cover_image %}<img src="{{ case.cover_image.url }}" alt="{{ case.title }}">{% endif %}
+    <div class="container fade-up">
+        {% if case.category %}
+        <div style="display: inline-block; padding: 8px 16px; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); color: var(--accent-light); border: 1px solid var(--border-dim); border-radius: 30px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px;">{{ case.category.name }}</div>
+        {% endif %}
+        <h1 class="bebas shimmer-text" style="font-size: clamp(60px, 10vw, 130px); line-height: 0.9;">{{ case.title }}</h1>
+    </div>
+</div>
+
+<section style="padding: 40px 0 140px;">
+    <div class="container fade-up" style="max-width: 900px;">
+        <p style="font-size: 24px; line-height: 1.6; color: var(--text-main);">{{ case.short_desc }}</p>
+
+        <div class="meta-grid">
+            {% if case.client %}<div class="meta-item"><h5>Клиент</h5><p>{{ case.client }}</p></div>{% endif %}
+            {% if case.tech_stack %}<div class="meta-item"><h5>Стек технологий</h5><p>{{ case.tech_stack }}</p></div>{% endif %}
+            {% if case.release_year %}<div class="meta-item"><h5>Год релиза</h5><p>{{ case.release_year }}</p></div>{% endif %}
+        </div>
+
+        {% if case.challenge %}
+        <div class="content-block">
+            <h2 class="bebas">Бизнес-задача</h2>
+            <p>{{ case.challenge }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    {% for img in case.images.all %}{% if forloop.first %}
+    <img src="{{ img.image.url }}" alt="{{ img.caption|default:case.title }}" class="full-img fade-up">
+    {% endif %}{% endfor %}
+
+    <div class="container fade-up" style="max-width: 900px;">
+        {% if case.solution %}
+        <div class="content-block">
+            <h2 class="bebas">Наше решение</h2>
+            <p>{{ case.solution }}</p>
+        </div>
+        {% endif %}
+
+        {% if case.result %}
+        <div class="content-block">
+            <h2 class="bebas">Результат</h2>
+            <p>{{ case.result }}</p>
+        </div>
+        {% endif %}
+
+        {% with imgs=case.images.all %}{% if imgs.count > 1 %}
+        <div class="gallery-grid">
+            {% for img in imgs %}{% if not forloop.first %}
+            <img src="{{ img.image.url }}" alt="{{ img.caption|default:case.title }}">
+            {% endif %}{% endfor %}
+        </div>
+        {% endif %}{% endwith %}
+    </div>
+</section>
+
+{% if case.next_case %}
+<section style="background: var(--bg-footer); border-top: 1px solid var(--border-dim); padding: 120px 0; text-align: center;">
+    <div class="container fade-up">
+        <div style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">Следующий Кейс</div>
+        <a href="{% url 'case-detail' case.next_case.slug %}" class="bebas shimmer-text" style="font-size: clamp(50px, 8vw, 100px); line-height: 1; display: inline-block;">{{ case.next_case.title }}</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

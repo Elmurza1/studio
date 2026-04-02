@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru" style="cursor: none;" {% block html_attrs %}{% endblock %}>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}IT-RUN Studio | Premium Design & Development{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    {% block swiper_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style-extracted.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body {% block body_attrs %}{% endblock %}>
+    {% block body_overlays %}
+    <div class="intro-overlay"></div>
+    <canvas id="mercury-canvas"></canvas>
+    <div class="noise"></div>
+    <div class="vignette"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    {% endblock %}
+
+    <header class="header">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="/" class="logo"><img src="{% static 'img/logo.png' %}" alt="IT-RUN STUDIO" class="footer-logo-img" style="height: 44px; display: block;"></a>
+            <nav class="nav-links">
+                <a href="/#about" class="nav-link">О нас</a>
+                <a href="/#services" class="nav-link">Услуги</a>
+                <a href="/#portfolio" class="nav-link">Кейсы</a>
+                <a href="/#reviews" class="nav-link">Отзывы</a>
+                <a href="{% url 'blog-list' %}" class="nav-link">Блог</a>
+                <a href="{% url 'vacancy-list' %}" class="nav-link">Вакансии</a>
+            </nav>
+            <div class="header-right">
+                <div class="lang-switch">
+                    <span class="active">RU</span>
+                    <a href="#">KY</a>
+                    <a href="#">EN</a>
+                </div>
+                <a href="/#contact" class="btn btn-outline contact-btn-outline">Связаться</a>
+                <div class="burger-menu"><i class="ph ph-list"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-top">
+            <div class="footer-brand">
+                <a href="/" class="logo footer-logo">
+                    <img src="{% static 'img/logo.png' %}" alt="IT-RUN STUDIO" class="footer-logo-img" style="height: 44px;">
+                </a>
+                <p class="footer-address">
+                    {% if site_settings and site_settings.address %}{{ site_settings.address }}{% else %}г. Манас, Кыргызстан{% endif %}<br>
+                    <a href="mailto:{% if site_settings and site_settings.email %}{{ site_settings.email }}{% else %}studio@itrun.kg{% endif %}" class="footer-email">{% if site_settings and site_settings.email %}{{ site_settings.email }}{% else %}studio@itrun.kg{% endif %}</a>
+                </p>
+            </div>
+            <div class="footer-links-wrap">
+                <div>
+                    <h5 class="bebas footer-col-title">Меню</h5>
+                    <ul class="footer-list">
+                        <li><a href="{% url 'about' %}" class="nav-link">О студии</a></li>
+                        <li><a href="{% url 'case-list' %}" class="nav-link">Кейсы</a></li>
+                        <li><a href="{% url 'blog-list' %}" class="nav-link">Журнал</a></li>
+                        <li><a href="{% url 'vacancy-list' %}" class="nav-link">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="bebas footer-col-title">Социум</h5>
+                    <ul class="footer-list">
+                        {% if site_settings and site_settings.whatsapp_url %}<li><a href="{{ site_settings.whatsapp_url }}" class="nav-link" target="_blank">WhatsApp</a></li>{% endif %}
+                        {% if site_settings and site_settings.instagram_url %}<li><a href="{{ site_settings.instagram_url }}" class="nav-link" target="_blank">Instagram</a></li>{% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>&copy; {% now "Y" %} {% if site_settings %}{{ site_settings.studio_name }}{% else %}IT-RUN Studio{% endif %}.</span>
+            <span class="footer-legal"><a href="#">Политика конфиденциальности</a></span>
+        </div>
+    </footer>
+
+    {% block swiper_js %}{% endblock %}
+    <script src="{% static 'js/webgl.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

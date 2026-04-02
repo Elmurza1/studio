@@ -1,0 +1,405 @@
+{% extends "base.html" %}
+
+{% block title %}IT-RUN Studio | Premium Design & Development{% endblock %}
+
+{% block html_attrs %}style="cursor: none;"{% endblock %}
+
+{% block swiper_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+{% endblock %}
+
+{% block body_overlays %}
+<div class="intro-overlay"></div>
+<canvas id="mercury-canvas"></canvas>
+<div class="noise"></div>
+<div class="vignette"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block content %}
+<section id="hero" class="hero">
+    <div class="hero-tag">Digital Craft</div>
+    <div class="hero-title line1">
+        <span class="hero-title-inner">Эстетика</span>
+    </div>
+    <div class="hero-title line2">
+        <span class="hero-title-inner">и инженерия</span>
+    </div>
+    <p class="hero-sub">Проектируем и разрабатываем премиальные интерфейсы.<br>Строгий холодный код и безупречный визуальный стиль стали.</p>
+    <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary interactive-hover">Обсудить проект</a>
+        <a href="#portfolio" class="btn btn-outline interactive-hover" style="display: flex; align-items: center; gap: 10px;">Смотреть кейсы</a>
+    </div>
+    <div class="scroll-hint">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<section id="about" class="section-border-top">
+    <div class="container fade-up">
+        <div class="about-grid">
+            <div>
+                <div class="section-tag mb-20" style="justify-content: flex-start;">
+                    <div class="section-tag-line"></div> О Студии, г. Манас
+                </div>
+                <h2 class="bebas section-title">Кто мы<br>такие?</h2>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Команда IT-RUN" class="team-photo">
+                <p class="subtitle mb-20">
+                    IT-RUN Studio — команда профессионалов, влюбленных в технологии и дизайн. Мы не просто пишем код, мы решаем бизнес-задачи логично, стильно и надежно.
+                </p>
+            </div>
+            <div class="stats-grid">
+                {% for stat in statistics %}
+                <div class="{% if forloop.last and forloop.counter|divisibleby:2 %}stat-item-full{% else %}stat-item{% endif %}">
+                    <div class="bebas counter stat-number" data-target="{{ stat.value }}">0</div>
+                    <div class="stat-label">{{ stat.label }}</div>
+                </div>
+                {% empty %}
+                <div class="stat-item">
+                    <div class="bebas counter stat-number" data-target="50">0</div>
+                    <div class="stat-label">Проектов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="bebas counter stat-number" data-target="5">0</div>
+                    <div class="stat-label">Лет Опыта</div>
+                </div>
+                <div class="stat-item-full">
+                    <div class="bebas counter stat-number" data-target="30">0</div>
+                    <div class="stat-label">Удовлетворенных Клиентов</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="technologies" class="section-border-top py-80" style="overflow: hidden;">
+    <div class="container fade-up tech-center">
+        <div class="section-tag-line-center"></div>
+        <h2 class="bebas tech-title">Стек Технологий</h2>
+        <div class="section-tag-line-center"></div>
+    </div>
+    <div class="marquee-wrapper fade-up">
+        <div class="marquee-track">
+            <div class="marquee-item"><i class="ph ph-file-html"></i> HTML5</div>
+            <div class="marquee-item"><i class="ph ph-file-css"></i> CSS3</div>
+            <div class="marquee-item"><i class="ph ph-file-js"></i> JAVASCRIPT</div>
+            <div class="marquee-item"><i class="ph ph-atom"></i> REACT</div>
+            <div class="marquee-item"><i class="ph ph-code"></i> DJANGO</div>
+            <div class="marquee-item"><i class="ph ph-database"></i> POSTGRESQL</div>
+            <div class="marquee-item"><i class="ph ph-figma-logo"></i> FIGMA</div>
+            <div class="marquee-item"><i class="ph ph-file-html"></i> HTML5</div>
+            <div class="marquee-item"><i class="ph ph-file-css"></i> CSS3</div>
+            <div class="marquee-item"><i class="ph ph-file-js"></i> JAVASCRIPT</div>
+            <div class="marquee-item"><i class="ph ph-atom"></i> REACT</div>
+            <div class="marquee-item"><i class="ph ph-code"></i> DJANGO</div>
+            <div class="marquee-item"><i class="ph ph-database"></i> POSTGRESQL</div>
+            <div class="marquee-item"><i class="ph ph-figma-logo"></i> FIGMA</div>
+        </div>
+    </div>
+    <div class="marquee-wrapper fade-up">
+        <div class="marquee-track reverse">
+            <div class="marquee-item"><i class="ph ph-app-window"></i> VUE.JS</div>
+            <div class="marquee-item"><i class="ph ph-device-mobile"></i> FLUTTER</div>
+            <div class="marquee-item"><i class="ph ph-paint-brush"></i> UI/UX</div>
+            <div class="marquee-item"><i class="ph ph-hard-drives"></i> DOCKER</div>
+            <div class="marquee-item"><i class="ph ph-terminal-window"></i> PYTHON</div>
+            <div class="marquee-item"><i class="ph ph-aws-logo"></i> AWS</div>
+            <div class="marquee-item"><i class="ph ph-app-window"></i> VUE.JS</div>
+            <div class="marquee-item"><i class="ph ph-device-mobile"></i> FLUTTER</div>
+            <div class="marquee-item"><i class="ph ph-paint-brush"></i> UI/UX</div>
+            <div class="marquee-item"><i class="ph ph-hard-drives"></i> DOCKER</div>
+            <div class="marquee-item"><i class="ph ph-terminal-window"></i> PYTHON</div>
+            <div class="marquee-item"><i class="ph ph-aws-logo"></i> AWS</div>
+        </div>
+    </div>
+</section>
+
+<section id="services" class="section-border-top services-bg">
+    <div class="container">
+        <div class="section-header fade-up mb-80">
+            <div class="section-tag mb-20" style="justify-content: flex-start;">
+                <div class="section-tag-line"></div> Экспертиза
+            </div>
+            <h2 class="bebas section-title">Услуги</h2>
+        </div>
+        <div class="services-grid">
+            {% for service in services %}
+            <a href="{% url 'service-detail' service.slug %}" class="metal-card fade-up">
+                {% if service.icon %}<i class="ph {{ service.icon }} service-icon"></i>{% else %}<i class="ph ph-code service-icon"></i>{% endif %}
+                <h3 class="bebas service-title">{{ service.title }}</h3>
+                <p class="subtitle service-desc">{{ service.short_desc }}</p>
+                <i class="ph ph-arrow-right service-arrow"></i>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="roadmap" class="section-border-top pb-200">
+    <div class="container">
+        <div class="section-header fade-up text-center mb-100">
+            <div class="section-tag mb-20">Процесс работы</div>
+            <h2 class="bebas section-title">Как мы создаем</h2>
+        </div>
+        <div class="desktop-roadmap fade-up">
+            <div class="roadmap-line-wrap">
+                <div class="roadmap-line-fill" id="roadmapFill"></div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">01. Заявка</div>
+                <div class="roadmap-step-desc">Идея и бриф</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">02. Анализ</div>
+                <div class="roadmap-step-desc">Оценка рынка</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">03. Дизайн</div>
+                <div class="roadmap-step-desc">UX/UI Концепт</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">04. Код</div>
+                <div class="roadmap-step-desc">Разработка</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">05. QA</div>
+                <div class="roadmap-step-desc">Тестирование</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">06. Релиз</div>
+                <div class="roadmap-step-desc">Запуск</div>
+            </div>
+            <div class="roadmap-step">
+                <div class="roadmap-point"></div>
+                <div class="bebas roadmap-step-title">07. Саппорт</div>
+                <div class="roadmap-step-desc">Поддержка</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="section-border-top portfolio-section pb-80">
+    <div class="container">
+        <div class="portfolio-header fade-up">
+            <div>
+                <div class="section-tag mb-20" style="justify-content: flex-start;">
+                    <div class="section-tag-line"></div> Наши Работы
+                </div>
+                <h2 class="bebas section-title" style="margin: 0;">Избранные Кейсы</h2>
+            </div>
+            <a href="{% url 'case-list' %}" class="btn btn-outline">Смотреть все</a>
+        </div>
+        <div class="portfolio-grid">
+            {% for case in featured_cases %}
+            <a href="{% url 'case-detail' case.slug %}" class="case-card fade-up" style="display:block;">
+                {% if case.cover_image %}
+                <img src="{{ case.cover_image.url }}" alt="{{ case.title }}">
+                {% endif %}
+                {% if case.category %}<div class="case-tag">{{ case.category.name }}</div>{% endif %}
+                <div class="case-overlay">
+                    <h3 class="bebas portfolio-title">{{ case.title }}</h3>
+                    <p class="portfolio-desc">{{ case.short_desc }}</p>
+                </div>
+                <div class="case-watch-btn">Смотреть Кейс</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="partners" class="section-border-top partners-section">
+    <div class="container fade-up">
+        <div class="section-header text-center mb-60">
+            <div class="section-tag mb-20">Доверие</div>
+            <h2 class="bebas section-title">Партнёры</h2>
+        </div>
+        <div class="partners-flex">
+            <div class="partner-logo"><i class="ph ph-newspaper partner-icon"></i><span>AbadNews</span></div>
+            <div class="partner-logo"><i class="ph ph-soccer-ball partner-icon"></i><span>Barca Academy</span></div>
+            <div class="partner-logo"><i class="ph ph-bank partner-icon"></i><span>BakaiBank</span></div>
+            <div class="partner-logo"><i class="ph ph-wallet partner-icon"></i><span>Mbank</span></div>
+            <div class="partner-logo"><i class="ph ph-buildings partner-icon"></i><span>Мэрия г. Манас</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="reviews" class="section-border-top reviews-section">
+    <div class="container fade-up">
+        <div class="swiper reviews-swiper" style="overflow: visible;">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide metal-card review-card">
+                    <div class="bebas quote-mark">"</div>
+                    <p class="review-text">Работа с командой IT-RUN — это абсолютный дзен. Тот самый момент, когда подрядчик понимает твой бизнес лучше тебя самого. Монолитные решения, потрясающий дизайн.</p>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: #222;"></div>
+                        <div>
+                            <div class="reviewer-name">Артур Королев</div>
+                            <div class="reviewer-role">СЕО, FinTech Group</div>
+                        </div>
+                        <div class="reviewer-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    </div>
+                </div>
+                <div class="swiper-slide metal-card review-card">
+                    <div class="bebas quote-mark">"</div>
+                    <p class="review-text">Разработка нашего маркетплейса прошла без единой задержки. Тонкое чувство стиля и высокое инженерное мастерство.</p>
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar" style="background: #333;"></div>
+                        <div>
+                            <div class="reviewer-name">Елена Смирнова</div>
+                            <div class="reviewer-role">Product Owner, Aura</div>
+                        </div>
+                        <div class="reviewer-stars"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination fade-up swiper-pagination-wrap"></div>
+    </div>
+</section>
+
+<section id="growth" class="section-border-top pb-80">
+    <div class="container">
+        <div class="section-header fade-up text-center mb-100">
+            <div class="section-tag mb-20">Успехи</div>
+            <h2 class="bebas section-title">Хронология Роста</h2>
+        </div>
+        <div class="growth-timeline fade-up">
+            <div class="vertical-line-wrap">
+                <div class="vertical-line-fill" id="timelineFill"></div>
+            </div>
+            {% for event in timeline_events %}
+            <div class="timeline-item">
+                <div class="timeline-point"></div>
+                <div class="bebas timeline-year">{{ event.year }}</div>
+                <h4 class="timeline-title">{{ event.title }}</h4>
+                {% if event.description %}<p class="timeline-desc">{{ event.description }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="team" class="section-border-top">
+    <div class="container">
+        <div class="section-header fade-up mb-80">
+            <div class="section-tag mb-20" style="justify-content: flex-start;">
+                <div class="section-tag-line"></div> Люди
+            </div>
+            <h2 class="bebas section-title">Команда</h2>
+        </div>
+        <div class="services-grid" style="grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));">
+            {% for member in team %}
+            <div class="metal-card fade-up" style="text-align: center; align-items: center;">
+                <div style="width: 88px; height: 88px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border-dim); margin-bottom: 20px; flex-shrink: 0;">
+                    {% if member.photo %}<img src="{{ member.photo.url }}" alt="{{ member.name }}" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(60%); transition: filter 0.4s;">{% endif %}
+                </div>
+                <h3 class="bebas service-title" style="margin-bottom: 6px;">{{ member.name }}</h3>
+                <p class="subtitle" style="font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 16px;">{{ member.role }}</p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    {% if member.instagram %}<a href="{{ member.instagram }}" style="color: var(--text-secondary); font-size: 18px;"><i class="ph ph-instagram-logo"></i></a>{% endif %}
+                    {% if member.linkedin %}<a href="{{ member.linkedin }}" style="color: var(--text-secondary); font-size: 18px;"><i class="ph ph-linkedin-logo"></i></a>{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="section-border-top pt-80">
+    <div class="container faq-container fade-up">
+        <h2 class="bebas faq-title">Q&A</h2>
+        <div class="faq-list">
+            {% for faq in faqs %}
+            <div class="faq-item">
+                <div class="faq-question">
+                    {{ faq.question }}
+                    <i class="ph ph-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>{{ faq.answer }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section-border-top">
+    <div class="container fade-up">
+        <div class="metal-card contact-card">
+            <h2 class="bebas contact-title">Оставить Заявку</h2>
+            <p class="subtitle contact-subtitle">Инвестиции в дизайн — самое выгодное вложение для продукта.</p>
+            <form class="contact-form" id="contact-form">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Ваше Имя" required>
+                <input type="tel" name="phone" placeholder="Телефон" required>
+                <input type="email" name="email" placeholder="Email Адрес" required>
+                <select name="service_id" required>
+                    <option value="" disabled selected>Услуга</option>
+                    {% for service in services %}
+                    <option value="{{ service.pk }}">{{ service.title }}</option>
+                    {% endfor %}
+                </select>
+                <textarea name="message" rows="3" placeholder="Опишите задачу (кратко)"></textarea>
+                <button type="submit" class="btn btn-primary contact-btn">Начать Сотрудничество</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block swiper_js %}
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[type="submit"]');
+        const fd = new FormData(form);
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+        try {
+            const res = await fetch('{% url "contact-submit" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': fd.get('csrfmiddlewaretoken'),
+                },
+                body: JSON.stringify({
+                    name: fd.get('name'),
+                    phone: fd.get('phone'),
+                    email: fd.get('email'),
+                    service_id: fd.get('service_id'),
+                    message: fd.get('message'),
+                }),
+            });
+            const data = await res.json();
+            if (data.status === 'ok') {
+                btn.textContent = 'Заявка отправлена!';
+                form.reset();
+            } else {
+                btn.textContent = 'Ошибка. Попробуйте снова.';
+                btn.disabled = false;
+            }
+        } catch {
+            btn.textContent = 'Ошибка. Попробуйте снова.';
+            btn.disabled = false;
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Услуги | IT-RUN Studio{% endblock %}
+
+{% block body_overlays %}
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .services-hero { padding: 160px 0 100px; text-align: center; border-bottom: 1px solid var(--border-dim); background: radial-gradient(circle at 50% 100%, rgba(59,130,246,0.05) 0%, transparent 60%); }
+    .services-list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2px; margin-top: 60px; }
+    @media (max-width: 768px) { .services-list-grid { grid-template-columns: 1fr; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="services-hero">
+    <div class="container fade-up">
+        <div class="section-tag mb-20">Экспертиза</div>
+        <h1 class="bebas shimmer-text" style="font-size: clamp(60px, 10vw, 120px); line-height: 1; margin-bottom: 20px;">Услуги</h1>
+        <p class="subtitle" style="max-width: 560px; margin: 0 auto;">Полный цикл — от идеи до запуска и поддержки.</p>
+    </div>
+</section>
+
+<section style="padding: 80px 0 140px;">
+    <div class="container">
+        <div class="services-list-grid">
+            {% for service in services %}
+            <a href="{% url 'service-detail' service.slug %}" class="metal-card fade-up" style="display: flex; flex-direction: column;">
+                {% if service.icon %}
+                <i class="ph {{ service.icon }} service-icon"></i>
+                {% else %}
+                <i class="ph ph-code service-icon"></i>
+                {% endif %}
+                <h3 class="bebas service-title">{{ service.title }}</h3>
+                <p class="subtitle service-desc">{{ service.short_desc }}</p>
+                <i class="ph ph-arrow-right service-arrow" style="margin-top: auto; padding-top: 20px;"></i>
+            </a>
+            {% empty %}
+            <p style="color: var(--text-secondary); grid-column: 1/-1; text-align: center; padding: 60px 0;">Услуги скоро появятся.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

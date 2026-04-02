@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.meta_title|default:post.title }} | IT-RUN Журнал{% endblock %}
+
+{% block body_overlays %}
+<div id="read-progress" style="position:fixed;top:0;left:0;height:3px;background:var(--accent-light);width:0%;z-index:9999;box-shadow:0 0 10px var(--accent-light);transition:width 0.1s ease;"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+{% if post.meta_description %}<meta name="description" content="{{ post.meta_description }}">{% endif %}
+<style>
+    .article-header { padding: 160px 0 60px; border-bottom: 1px solid var(--border-dim); background: radial-gradient(circle at 10% 90%, rgba(255,255,255,0.02) 0%, transparent 60%); text-align: center; }
+    .article-meta { color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+    .article-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--border-bright); display: inline-block; }
+    .article-content { max-width: 760px; margin: 0 auto; padding: 80px 20px; font-size: 18px; line-height: 1.8; color: var(--text-main); font-family: var(--font-body); }
+    .article-content h2 { font-family: var(--font-bebas); font-size: 40px; margin: 60px 0 30px; letter-spacing: 1px; color: var(--accent-light); }
+    .article-content p { margin-bottom: 30px; color: #b0b5be; }
+    .article-content img { width: 100%; border-radius: 8px; margin: 40px 0; border: 1px solid var(--border-dim); filter: grayscale(30%); }
+    .article-content blockquote { font-size: 24px; font-style: italic; border-left: 2px solid var(--accent-light); padding-left: 30px; margin: 60px 0; color: #fff; }
+    .author-block { display: flex; align-items: center; gap: 20px; padding: 30px 0; border-top: 1px solid var(--border-dim); margin-top: 40px; }
+    .author-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-dim); background: var(--bg-glass); flex-shrink: 0; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="article-header">
+    <div class="container fade-up" style="max-width: 900px;">
+        <div class="article-meta">
+            {% if post.category %}<span>{{ post.category.name }}</span><span class="dot"></span>{% endif %}
+            {% if post.published_at %}<span>{{ post.published_at|date:"d E, Y" }}</span>{% endif %}
+            {% if post.read_time %}<span class="dot"></span><span>{{ post.read_time }} мин чтения</span>{% endif %}
+        </div>
+        <h1 class="bebas shimmer-text" style="font-size: clamp(50px, 8vw, 100px); line-height: 1; margin-bottom: 30px;">{{ post.title }}</h1>
+    </div>
+</div>
+
+<article class="article-content fade-up" id="article-body">
+    {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="{{ post.title }}">{% endif %}
+    {{ post.content|safe }}
+
+    {% if post.author %}
+    <div class="author-block">
+        {% if post.author.photo %}
+        <img src="{{ post.author.photo.url }}" alt="{{ post.author.name }}" class="author-avatar">
+        {% else %}
+        <div class="author-avatar"></div>
+        {% endif %}
+        <div>
+            <div style="font-weight: 600; color: var(--accent-light);">{{ post.author.name }}</div>
+            <div style="color: var(--text-secondary); font-size: 14px;">{{ post.author.role }}</div>
+        </div>
+    </div>
+    {% endif %}
+</article>
+
+{% if next_post %}
+<section style="background: var(--bg-footer); border-top: 1px solid var(--border-dim); padding: 80px 0; text-align: center;">
+    <div class="container fade-up">
+        <div style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">Следующая статья</div>
+        <a href="{% url 'blog-detail' next_post.slug %}" class="bebas shimmer-text" style="font-size: clamp(40px, 6vw, 80px); line-height: 1; display: inline-block;">{{ next_post.title }}</a>
+    </div>
+</section>
+{% else %}
+<section style="background: var(--bg-footer); border-top: 1px solid var(--border-dim); padding: 60px 0; text-align: center;">
+    <div class="container">
+        <h3 class="bebas" style="font-size: 32px; margin-bottom: 20px; color: var(--accent-light);">Понравилась статья?</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 30px;">Поделитесь ей с коллегами или оставьте заявку на дизайн вашего продукта в нашем стиле.</p>
+        <a href="/#contact" class="btn btn-primary">Разработать Дизайн</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const progressBar = document.getElementById('read-progress');
+    window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        if (progressBar) progressBar.style.width = ((scrollTop / scrollHeight) * 100) + '%';
+    });
+});
+</script>
+{% endblock %}

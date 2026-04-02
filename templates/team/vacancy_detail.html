@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vacancy.title }} | IT-RUN Studio{% endblock %}
+
+{% block body_overlays %}
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .vacancy-hero { padding: 160px 0 80px; border-bottom: 1px solid var(--border-dim); background: radial-gradient(circle at 10% 90%, rgba(59,130,246,0.05) 0%, transparent 60%); }
+    .vacancy-breadcrumb { display: flex; align-items: center; gap: 10px; color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px; }
+    .vacancy-breadcrumb a { color: var(--text-secondary); transition: var(--transition-smooth); }
+    .vacancy-breadcrumb a:hover { color: var(--accent-light); }
+
+    .vacancy-meta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+    .vacancy-badge { display: flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 30px; border: 1px solid var(--border-dim); color: var(--text-secondary); font-size: 14px; background: var(--bg-glass); }
+    .vacancy-badge i { color: var(--accent-light); font-size: 16px; }
+
+    .vacancy-layout { display: grid; grid-template-columns: 1fr 360px; gap: 60px; align-items: start; padding: 80px 0 140px; }
+    .vacancy-body h2 { font-size: 28px; margin: 50px 0 20px; color: var(--text-main); }
+    .vacancy-body h2:first-child { margin-top: 0; }
+    .vacancy-body p { font-size: 17px; line-height: 1.8; color: #b0b5be; margin-bottom: 20px; }
+    .vacancy-body ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+    .vacancy-body ul li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; line-height: 1.6; color: var(--text-secondary); }
+    .vacancy-body ul li::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-light); margin-top: 8px; flex-shrink: 0; }
+
+    .vacancy-sidebar { position: sticky; top: 100px; }
+    .sidebar-card { padding: 36px; border: 1px solid var(--border-dim); border-radius: 4px; background: var(--bg-footer); }
+    .sidebar-card h3 { font-size: 22px; margin-bottom: 24px; }
+    .sidebar-divider { height: 1px; background: var(--border-dim); margin: 24px 0; }
+    .sidebar-detail { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 4px 0; }
+    .sidebar-detail-label { color: var(--text-secondary); }
+    .sidebar-detail-value { color: var(--text-main); font-weight: 500; }
+
+    .apply-form { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .apply-form input, .apply-form textarea { width: 100%; padding: 14px 18px; background: var(--bg-glass); border: 1px solid var(--border-dim); border-radius: 4px; color: var(--text-main); font-family: var(--font-body); font-size: 15px; transition: var(--transition-smooth); box-sizing: border-box; }
+    .apply-form input:focus, .apply-form textarea:focus { outline: none; border-color: var(--border-bright); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .apply-form input::placeholder, .apply-form textarea::placeholder { color: var(--text-secondary); }
+    .apply-form textarea { resize: vertical; min-height: 100px; }
+
+    .similar-vacancies { border-top: 1px solid var(--border-dim); padding: 80px 0; }
+
+    @media (max-width: 768px) {
+        .vacancy-layout { grid-template-columns: 1fr; }
+        .vacancy-sidebar { position: static; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vacancy-hero">
+    <div class="container fade-up">
+        <div class="vacancy-breadcrumb">
+            <a href="{% url 'vacancy-list' %}">Вакансии</a>
+            <i class="ph ph-caret-right"></i>
+            {% if vacancy.department %}<span>{{ vacancy.department }}</span>{% endif %}
+        </div>
+        {% if vacancy.department %}
+        <div class="section-tag mb-20" style="justify-content: flex-start;">
+            <div class="section-tag-line"></div> {{ vacancy.department }}
+        </div>
+        {% endif %}
+        <h1 class="bebas shimmer-text" style="font-size: clamp(50px, 8vw, 100px); line-height: 1;">{{ vacancy.title }}</h1>
+        <div class="vacancy-meta-row">
+            <span class="vacancy-badge"><i class="ph ph-calendar"></i> {{ vacancy.created_at|date:"d E, Y" }}</span>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div class="container">
+        <div class="vacancy-layout">
+
+            <div class="vacancy-body fade-up">
+                {% if vacancy.description %}
+                <h2 class="bebas">О роли</h2>
+                {{ vacancy.description|linebreaks }}
+                {% endif %}
+
+                {% if vacancy.requirements %}
+                <h2 class="bebas">Требования</h2>
+                {{ vacancy.requirements|linebreaks }}
+                {% endif %}
+
+                {% if vacancy.conditions %}
+                <h2 class="bebas">Условия работы</h2>
+                {{ vacancy.conditions|linebreaks }}
+                {% endif %}
+            </div>
+
+            <aside class="vacancy-sidebar fade-up">
+                <div class="sidebar-card">
+                    <h3 class="bebas">Подать заявку</h3>
+                    {% if vacancy.department %}
+                    <div class="sidebar-divider"></div>
+                    <div class="sidebar-detail">
+                        <span class="sidebar-detail-label">Отдел</span>
+                        <span class="sidebar-detail-value">{{ vacancy.department }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="sidebar-detail">
+                        <span class="sidebar-detail-label">Дата публикации</span>
+                        <span class="sidebar-detail-value">{{ vacancy.created_at|date:"d.m.Y" }}</span>
+                    </div>
+                    <div class="sidebar-divider"></div>
+                    <form class="apply-form" id="apply-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="vacancy" value="{{ vacancy.slug }}">
+                        <input type="text" name="name" placeholder="Имя и фамилия" required>
+                        <input type="tel" name="phone" placeholder="Telegram / WhatsApp" required>
+                        <input type="email" name="email" placeholder="Email" required>
+                        <input type="url" name="portfolio" placeholder="Ссылка на портфолио / GitHub">
+                        <textarea name="message" placeholder="Коротко о себе и опыте"></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+{% if other_vacancies %}
+<section class="similar-vacancies">
+    <div class="container fade-up">
+        <div class="section-header mb-60">
+            <div class="section-tag mb-20" style="justify-content: flex-start;">
+                <div class="section-tag-line"></div> Похожие вакансии
+            </div>
+            <h2 class="bebas section-title">Другие позиции</h2>
+        </div>
+        <div class="services-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            {% for v in other_vacancies %}
+            <a href="{% url 'vacancy-detail' v.slug %}" class="metal-card fade-up" style="transition-delay: {{ forloop.counter0 }}00ms;">
+                <i class="ph ph-briefcase service-icon"></i>
+                <h3 class="bebas service-title">{{ v.title }}</h3>
+                {% if v.department %}<p class="subtitle service-desc">{{ v.department }}</p>{% endif %}
+                <i class="ph ph-arrow-right service-arrow"></i>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('apply-form');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('[type="submit"]');
+        const fd = new FormData(form);
+        const payload = {
+            name: fd.get('name'),
+            phone: fd.get('phone'),
+            email: fd.get('email'),
+            message: `Вакансия: ${fd.get('vacancy')}\nПортфолио: ${fd.get('portfolio') || '—'}\n\n${fd.get('message')}`,
+        };
+        btn.disabled = true;
+        btn.textContent = 'Отправка...';
+        try {
+            const res = await fetch('{% url "contact-submit" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.cookie.split(';').map(c => c.trim()).find(c => c.startsWith('csrftoken='))?.split('=')[1] || '',
+                },
+                body: JSON.stringify(payload),
+            });
+            const data = await res.json();
+            if (data.status === 'ok') {
+                btn.textContent = 'Заявка отправлена!';
+                form.reset();
+            } else {
+                btn.textContent = 'Ошибка. Попробуйте снова.';
+                btn.disabled = false;
+            }
+        } catch {
+            btn.textContent = 'Ошибка. Попробуйте снова.';
+            btn.disabled = false;
+        }
+    });
+});
+</script>
+{% endblock %}

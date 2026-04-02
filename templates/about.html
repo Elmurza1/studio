@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}О студии | IT-RUN Studio{% endblock %}
+
+{% block body_overlays %}
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+    .about-hero { padding: 160px 0 100px; text-align: center; border-bottom: 1px solid var(--border-dim); background: radial-gradient(circle at 50% 100%, rgba(59,130,246,0.05) 0%, transparent 60%); }
+
+    .about-values { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; margin-top: 60px; }
+    .value-card { padding: 40px 36px; border: 1px solid var(--border-dim); background: var(--bg-footer); transition: var(--transition-smooth); }
+    .value-card:hover { background: var(--bg-glass); border-color: var(--border-bright); }
+    .value-icon { font-size: 32px; color: var(--accent-light); margin-bottom: 20px; }
+    .value-title { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: var(--text-main); }
+    .value-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; margin-top: 60px; }
+    .team-card { padding: 36px; border: 1px solid var(--border-dim); background: var(--bg-footer); transition: var(--transition-smooth); text-align: center; }
+    .team-card:hover { background: var(--bg-glass); border-color: var(--border-bright); }
+    .team-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-dim); margin: 0 auto 20px; display: block; background: var(--bg-glass); }
+    .team-name { font-size: 20px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+    .team-role { font-size: 13px; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px; }
+    .team-bio { font-size: 14px; color: var(--text-secondary); margin-top: 14px; line-height: 1.6; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="container fade-up">
+        <div class="section-tag mb-20">О студии</div>
+        <h1 class="bebas shimmer-text" style="font-size: clamp(60px, 10vw, 120px); line-height: 1; margin-bottom: 30px;">IT-RUN Studio</h1>
+        <p class="subtitle" style="max-width: 680px; margin: 0 auto; font-size: 20px;">
+            {% if site and site.description %}{{ site.description }}{% else %}Премиальная digital-студия из Манаса. Проектируем интерфейсы и разрабатываем продукты, которые работают и выглядят безупречно.{% endif %}
+        </p>
+    </div>
+</section>
+
+<section style="padding: 100px 0; border-bottom: 1px solid var(--border-dim);">
+    <div class="container">
+        <div class="fade-up" style="text-align: center; margin-bottom: 20px;">
+            <div class="section-tag mb-20">Наши ценности</div>
+            <h2 class="bebas section-title">Принципы работы</h2>
+        </div>
+        <div class="about-values fade-up">
+            <div class="value-card">
+                <div class="value-icon"><i class="ph ph-lightning"></i></div>
+                <div class="value-title">Скорость без компромиссов</div>
+                <p class="value-desc">Lighthouse 90+, Core Web Vitals в зелёной зоне. Скорость — часть дизайна.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="ph ph-pen-nib"></i></div>
+                <div class="value-title">Эстетика как стандарт</div>
+                <p class="value-desc">Каждый пиксель имеет значение. Мы не останавливаемся на "достаточно хорошо".</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="ph ph-handshake"></i></div>
+                <div class="value-title">Честное партнёрство</div>
+                <p class="value-desc">Прозрачность в сроках, бюджетах и процессах. Никаких скрытых платежей.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon"><i class="ph ph-code"></i></div>
+                <div class="value-title">Чистый код</div>
+                <p class="value-desc">Пишем код так, чтобы следующий разработчик сказал "спасибо", а не "почему".</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if team %}
+<section style="padding: 100px 0 140px;">
+    <div class="container">
+        <div class="fade-up" style="text-align: center; margin-bottom: 20px;">
+            <div class="section-tag mb-20">Люди</div>
+            <h2 class="bebas section-title">Команда</h2>
+        </div>
+        <div class="team-grid fade-up">
+            {% for member in team %}
+            <div class="team-card">
+                {% if member.photo %}
+                <img src="{{ member.photo.url }}" alt="{{ member.name }}" class="team-avatar">
+                {% else %}
+                <div class="team-avatar"></div>
+                {% endif %}
+                <div class="team-name">{{ member.name }}</div>
+                <div class="team-role">{{ member.role }}</div>
+                {% if member.bio %}<p class="team-bio">{{ member.bio }}</p>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
